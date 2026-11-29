@@ -24,8 +24,8 @@ async function submitInquiry(e) {
 
 let RATING = 5;
 function setRating(n) { RATING = n; document.querySelectorAll('#ratingBtns button').forEach((b, i) => { b.style.color = i < n ? '#F59E0B' : '#CBD5E1'; }); }
-function openTesti() { document.getElementById('testiModal').hidden = false; document.body.style.overflow = 'hidden'; setRating(5); }
-function closeTesti() { document.getElementById('testiModal').hidden = true; document.body.style.overflow = ''; }
+function openTesti() { document.getElementById('testiModal').style.display = 'flex'; document.body.style.overflow = 'hidden'; setRating(5); }
+function closeTesti() { document.getElementById('testiModal').style.display = 'none'; document.body.style.overflow = ''; }
 async function submitTesti(e) {
   e.preventDefault(); const f = e.target;
   const { error } = await Api.sendTestimonial({ name: f.name.value.trim(), event_type: f.event_type.value.trim() || null, rating: RATING, message: f.message.value.trim() });
