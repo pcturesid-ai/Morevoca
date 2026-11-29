@@ -14,7 +14,7 @@
 <script src="js/config/tailwind.config.js"></script>
 <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<link rel="stylesheet" href="assets/css/portfolio.css" />
+<link rel="stylesheet" href="assets/css/portfolio.css?v=4" />
 <style>
 #hdr { transition: background .25s, box-shadow .25s; } #hdr.solid { background: #fff; box-shadow: 0 1px 0 #e2e8f0; } #hdr.solid .hl { color: #1e293b; } #hdr .hl { color: #fff; } #hdr.solid .logo-w { display: none; } #hdr:not(.solid) .logo-b { display: none; }
 </style>
@@ -45,7 +45,7 @@
       <p id="heroSub" class="mt-4 text-[15px] text-white/85 max-w-xl"></p>
       <div class="mt-7 flex flex-wrap gap-3">
         <a href="#album" class="px-6 py-3.5 rounded-full bg-brand-600 text-white text-sm font-bold">Lihat album</a>
-        <a id="heroWa" href="#kontak" target="_blank" rel="noopener" class="px-6 py-3.5 rounded-full bg-white/15 backdrop-blur border border-white/40 text-white text-sm font-bold">Chat WhatsApp</a>
+        <a id="heroWa" href="#kontak" rel="noopener" class="px-6 py-3.5 rounded-full bg-white/15 backdrop-blur border border-white/40 text-white text-sm font-bold">Chat WhatsApp</a>
       </div>
     </div>
   </section>
@@ -75,7 +75,7 @@
   <section id="testimoni" class="bg-slate-50 py-16">
     <div class="max-w-6xl mx-auto">
       <div class="px-4 flex items-end justify-between gap-4"><div><h2 class="text-2xl sm:text-3xl font-extrabold">Kata mereka</h2><p class="text-sm text-slate-500 mt-1">Cerita dari pasangan yang sudah kami foto.</p></div>
-      <button onclick="openTesti()" class="shrink-0 text-xs font-bold text-brand-600 underline underline-offset-4">Tulis testimoni</button></div>
+      <button type="button" onclick="openTesti()" class="shrink-0 text-xs font-bold text-brand-600 underline underline-offset-4">Tulis testimoni</button></div>
       <div id="testiSlider" class="slider mt-6 md:grid md:grid-cols-3 md:overflow-visible"></div>
     </div>
   </section>
@@ -122,8 +122,8 @@
 
 <!-- Detail album -->
 <div id="albumModal" hidden class="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/60" onclick="if(event.target===this)closeAlbum()">
-  <div class="bg-white w-full sm:max-w-2xl max-h-[92svh] overflow-y-auto rounded-t-3xl sm:rounded-3xl p-5 relative">
-    <button onclick="closeAlbum()" aria-label="Tutup" class="sticky top-0 float-right w-9 h-9 rounded-full bg-slate-100 text-lg font-bold">×</button>
+  <div class="bg-white w-full sm:max-w-2xl max-h-[92svh] overflow-y-auto rounded-t-3xl sm:rounded-3xl p-5 relative" style="padding-bottom: max(1.25rem, env(safe-area-inset-bottom))">
+    <button type="button" onclick="closeAlbum()" aria-label="Tutup" class="sticky top-0 float-right w-9 h-9 rounded-full bg-slate-100 text-lg font-bold">×</button>
     <div id="albumModalBody"></div>
   </div>
 </div>
@@ -131,14 +131,14 @@
 <!-- Foto layar penuh -->
 <div id="lightbox" hidden class="fixed inset-0 z-[70] bg-black flex items-center justify-center" onclick="if(event.target===this)closePhoto()">
   <img id="lbImg" alt="" class="max-w-full max-h-full object-contain" />
-  <button onclick="closePhoto()" aria-label="Tutup" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/20 text-white text-xl">×</button>
-  <button onclick="stepPhoto(-1)" aria-label="Sebelumnya" class="absolute left-3 top-1/2 w-10 h-10 rounded-full bg-white/20 text-white text-xl">‹</button>
-  <button onclick="stepPhoto(1)" aria-label="Berikutnya" class="absolute right-3 top-1/2 w-10 h-10 rounded-full bg-white/20 text-white text-xl">›</button>
+  <button type="button" onclick="closePhoto()" aria-label="Tutup" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/20 text-white text-xl">×</button>
+  <button type="button" onclick="stepPhoto(-1)" aria-label="Sebelumnya" class="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/20 text-white text-xl">‹</button>
+  <button type="button" onclick="stepPhoto(1)" aria-label="Berikutnya" class="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/20 text-white text-xl">›</button>
   <span id="lbCount" class="absolute bottom-5 left-1/2 -translate-x-1/2 text-white/80 text-xs"></span>
 </div>
 
 <!-- Form testimoni -->
-<div id="testiModal" style="display:none" class="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/60" onclick="if(event.target===this)closeTesti()">
+<div id="testiModal" hidden style="display:none" class="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/60" onclick="if(event.target===this)closeTesti()">
   <div class="bg-white w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl flex flex-col max-h-[90svh]">
     <!-- Header sticky selalu terlihat -->
     <div class="flex items-center justify-between px-6 pt-5 pb-3 shrink-0">
@@ -146,7 +146,7 @@
       <button type="button" onclick="closeTesti()" aria-label="Tutup" class="w-9 h-9 rounded-full bg-slate-100 text-slate-500 font-bold text-xl leading-none flex items-center justify-center">×</button>
     </div>
     <!-- Body scrollable -->
-    <form onsubmit="submitTesti(event)" class="px-6 pb-6 space-y-4 overflow-y-auto">
+    <form onsubmit="submitTesti(event)" class="px-6 pb-6 space-y-4 overflow-y-auto" style="padding-bottom: max(1.5rem, env(safe-area-inset-bottom))">
       <div id="ratingBtns" class="flex gap-1 text-3xl">
         <button type="button" onclick="setRating(1)" style="color:#F59E0B">★</button><button type="button" onclick="setRating(2)" style="color:#F59E0B">★</button><button type="button" onclick="setRating(3)" style="color:#F59E0B">★</button><button type="button" onclick="setRating(4)" style="color:#F59E0B">★</button><button type="button" onclick="setRating(5)" style="color:#F59E0B">★</button>
       </div>
@@ -159,13 +159,13 @@
   </div>
 </div>
 
-<script src="js/config/env.js?v=3"></script>
-<script src="js/lib/supabase.js?v=3"></script>
-<script src="js/portfolio/util.js?v=3"></script>
-<script src="js/portfolio/api.js?v=3"></script>
-<script src="js/portfolio/render.js?v=3"></script>
-<script src="js/portfolio/lightbox.js?v=3"></script>
-<script src="js/portfolio/forms.js?v=3"></script>
-<script src="js/portfolio/main.js?v=3"></script>
+<script src="js/config/env.js?v=4"></script>
+<script src="js/lib/supabase.js?v=4"></script>
+<script src="js/portfolio/util.js?v=4"></script>
+<script src="js/portfolio/api.js?v=4"></script>
+<script src="js/portfolio/render.js?v=4"></script>
+<script src="js/portfolio/lightbox.js?v=4"></script>
+<script src="js/portfolio/forms.js?v=4"></script>
+<script src="js/portfolio/main.js?v=4"></script>
 </body>
 </html>
