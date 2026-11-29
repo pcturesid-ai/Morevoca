@@ -57,7 +57,7 @@ function renderPackages(list) {
       <ul class="mt-4 space-y-2 text-sm flex-1">${(p.features || []).map((f) => `<li class="flex gap-2">${icon('check', 'w-4 h-4 mt-0.5 shrink-0')}<span>${esc(f)}</span></li>`).join('')}</ul>
       <button onclick="pickPackage('${p.id}')" class="mt-5 w-full py-3 rounded-xl text-sm font-bold ${p.is_popular ? 'bg-white text-brand-600' : 'bg-brand-600 text-white'}">Pilih paket ini</button>
     </article>`).join('');
-  document.getElementById('pkgChips').innerHTML = list.map((p) => `<button type="button" class="chip px-3.5 py-2 rounded-full border border-slate-200 text-xs font-semibold bg-white text-slate-600" data-id="${p.id}" aria-pressed="false" onclick="togglePkg(this)">${esc(toTitle(p.name))}</button>`).join('');
+  document.getElementById('pkgChips').innerHTML = list.map((p) => `<button type="button" class="chip px-4 py-2.5 rounded-full border border-slate-200 text-sm font-semibold bg-white text-slate-600" data-id="${p.id}" aria-pressed="false" onclick="togglePkg(this)">${esc(toTitle(p.name))}</button>`).join('');
 }
 
 function renderTestimonials(list) {
