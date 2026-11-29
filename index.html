@@ -139,7 +139,8 @@
 
 <!-- Form testimoni -->
 <div id="testiModal" hidden class="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/60" onclick="if(event.target===this)closeTesti()">
-  <form onsubmit="submitTesti(event)" class="bg-white w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl p-6 space-y-4">
+  <form onsubmit="submitTesti(event)" class="bg-white w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl p-6 space-y-4 relative">
+    <button type="button" onclick="closeTesti()" aria-label="Tutup" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-slate-100 text-slate-500 font-bold text-lg leading-none">×</button>
     <h3 class="text-lg font-extrabold">Tulis testimoni</h3>
     <div id="ratingBtns" class="flex gap-1 text-3xl">
       <button type="button" onclick="setRating(1)" style="color:#F59E0B">★</button><button type="button" onclick="setRating(2)" style="color:#F59E0B">★</button><button type="button" onclick="setRating(3)" style="color:#F59E0B">★</button><button type="button" onclick="setRating(4)" style="color:#F59E0B">★</button><button type="button" onclick="setRating(5)" style="color:#F59E0B">★</button>
