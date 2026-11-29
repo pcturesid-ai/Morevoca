@@ -1,5 +1,6 @@
 /* Render tiap bagian halaman publik dari data. */
 const EVENT_TYPES = ['Pernikahan', 'Akad', 'Resepsi', 'Prewedding', 'Lamaran', 'Lainnya'];
+const toTitle = (s) => s ? s.toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase()) : s;
 const empty = (text) => `<div class="mx-4 rounded-2xl border border-dashed border-slate-300 bg-slate-50 p-8 text-center text-sm text-slate-500">${text}</div>`;
 
 function renderBrand(s) {
@@ -49,14 +50,14 @@ function renderPackages(list) {
   el.innerHTML = list.map((p) => `
     <article class="relative rounded-3xl p-6 flex flex-col ${p.is_popular ? 'bg-brand-600 text-white shadow-xl' : 'bg-white border border-slate-200'}">
       ${p.is_popular ? '<span class="absolute -top-3 left-6 bg-white text-brand-600 border border-brand-500 text-[11px] font-bold px-3 py-1 rounded-full">Paling dipilih</span>' : ''}
-      <h3 class="font-bold text-lg">${esc(p.name)}</h3>
+      <h3 class="font-bold text-lg">${esc(toTitle(p.name))}</h3>
       <p class="font-display text-3xl font-extrabold mt-2">${rupiah(p.price)}</p>
       <p class="text-xs mt-1 ${p.is_popular ? 'text-orange-100' : 'text-slate-500'}">DP mulai ${p.dp_percent}% (${rupiah(Math.round(p.price * p.dp_percent / 100))})</p>
       ${p.description ? `<p class="text-sm mt-3 ${p.is_popular ? 'text-orange-50' : 'text-slate-600'}">${esc(p.description)}</p>` : ''}
       <ul class="mt-4 space-y-2 text-sm flex-1">${(p.features || []).map((f) => `<li class="flex gap-2">${icon('check', 'w-4 h-4 mt-0.5 shrink-0')}<span>${esc(f)}</span></li>`).join('')}</ul>
       <button onclick="pickPackage('${p.id}')" class="mt-5 w-full py-3 rounded-xl text-sm font-bold ${p.is_popular ? 'bg-white text-brand-600' : 'bg-brand-600 text-white'}">Pilih paket ini</button>
     </article>`).join('');
-  document.getElementById('pkgChips').innerHTML = list.map((p) => `<button type="button" class="chip px-3.5 py-2 rounded-full border border-slate-200 text-xs font-semibold bg-white text-slate-600" data-id="${p.id}" aria-pressed="false" onclick="togglePkg(this)">${esc(p.name)}</button>`).join('');
+  document.getElementById('pkgChips').innerHTML = list.map((p) => `<button type="button" class="chip px-3.5 py-2 rounded-full border border-slate-200 text-xs font-semibold bg-white text-slate-600" data-id="${p.id}" aria-pressed="false" onclick="togglePkg(this)">${esc(toTitle(p.name))}</button>`).join('');
 }
 
 function renderTestimonials(list) {
