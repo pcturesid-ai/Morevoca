@@ -139,18 +139,24 @@
 
 <!-- Form testimoni -->
 <div id="testiModal" hidden class="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/60" onclick="if(event.target===this)closeTesti()">
-  <form onsubmit="submitTesti(event)" class="bg-white w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl p-6 space-y-4 relative">
-    <button type="button" onclick="closeTesti()" aria-label="Tutup" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-slate-100 text-slate-500 font-bold text-lg leading-none">×</button>
-    <h3 class="text-lg font-extrabold">Tulis testimoni</h3>
-    <div id="ratingBtns" class="flex gap-1 text-3xl">
-      <button type="button" onclick="setRating(1)" style="color:#F59E0B">★</button><button type="button" onclick="setRating(2)" style="color:#F59E0B">★</button><button type="button" onclick="setRating(3)" style="color:#F59E0B">★</button><button type="button" onclick="setRating(4)" style="color:#F59E0B">★</button><button type="button" onclick="setRating(5)" style="color:#F59E0B">★</button>
+  <div class="bg-white w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl flex flex-col max-h-[90svh]">
+    <!-- Header sticky selalu terlihat -->
+    <div class="flex items-center justify-between px-6 pt-5 pb-3 shrink-0">
+      <h3 class="text-lg font-extrabold">Tulis testimoni</h3>
+      <button type="button" onclick="closeTesti()" aria-label="Tutup" class="w-9 h-9 rounded-full bg-slate-100 text-slate-500 font-bold text-xl leading-none flex items-center justify-center">×</button>
     </div>
-    <input name="name" required maxlength="80" placeholder="Nama kamu" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm">
-    <input name="event_type" maxlength="40" placeholder="Acara (mis. Pernikahan, Prewedding)" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm">
-    <textarea name="message" required minlength="5" maxlength="800" rows="4" placeholder="Ceritakan pengalamanmu" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm"></textarea>
-    <div class="flex gap-3"><button type="button" onclick="closeTesti()" class="flex-1 py-3 rounded-xl border border-slate-200 text-sm font-bold">Batal</button><button type="submit" class="flex-1 py-3 rounded-xl bg-brand-600 text-white text-sm font-bold">Kirim</button></div>
-    <p class="text-[11px] text-slate-500">Testimoni tampil setelah disetujui admin.</p>
-  </form>
+    <!-- Body scrollable -->
+    <form onsubmit="submitTesti(event)" class="px-6 pb-6 space-y-4 overflow-y-auto">
+      <div id="ratingBtns" class="flex gap-1 text-3xl">
+        <button type="button" onclick="setRating(1)" style="color:#F59E0B">★</button><button type="button" onclick="setRating(2)" style="color:#F59E0B">★</button><button type="button" onclick="setRating(3)" style="color:#F59E0B">★</button><button type="button" onclick="setRating(4)" style="color:#F59E0B">★</button><button type="button" onclick="setRating(5)" style="color:#F59E0B">★</button>
+      </div>
+      <input name="name" required maxlength="80" placeholder="Nama kamu" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm">
+      <input name="event_type" maxlength="40" placeholder="Acara (mis. Pernikahan, Prewedding)" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm">
+      <textarea name="message" required minlength="5" maxlength="800" rows="4" placeholder="Ceritakan pengalamanmu" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm"></textarea>
+      <div class="flex gap-3"><button type="button" onclick="closeTesti()" class="flex-1 py-3 rounded-xl border border-slate-200 text-sm font-bold">Batal</button><button type="submit" class="flex-1 py-3 rounded-xl bg-brand-600 text-white text-sm font-bold">Kirim</button></div>
+      <p class="text-[11px] text-slate-500">Testimoni tampil setelah disetujui admin.</p>
+    </form>
+  </div>
 </div>
 
 <script src="js/config/env.js?v=3"></script>
