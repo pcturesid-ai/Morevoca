@@ -65,8 +65,17 @@ async function deletePhoto(albumId, photoId) {
 }
 function deleteAlbum(id) {
   askConfirm('Hapus album beserta semua fotonya?', async () => {
+    // Pastikan foto sudah dimuat agar bisa hapus dari Storage
+    if (!store.photos[id]) {
+      const rows = await q(db.from('album_photos').select('*').eq('album_id', id)) || [];
+      store.photos[id] = rows;
+    }
     const paths = (store.photos[id] || []).map((p) => pathFromUrl(p.url)).filter(Boolean);
     if (paths.length) await db.storage.from('portfolio').remove(paths);
-    await q(db.from('albums').delete().eq('id', id).select()); reload('albums'); showToast('Album dihapus', 'success');
+    // Hapus baris album_photos dulu, baru album-nya
+    await q(db.from('album_photos').delete().eq('album_id', id).select());
+    await q(db.from('albums').delete().eq('id', id).select());
+    delete store.photos[id];
+    reload('albums'); showToast('Album dihapus', 'success');
   });
 }

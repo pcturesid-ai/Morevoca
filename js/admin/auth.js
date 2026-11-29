@@ -1,5 +1,5 @@
 /* Login admin (Supabase Auth). Ubah ALLOW_REGISTER ke false setelah akun admin dibuat. */
-const ALLOW_REGISTER = true;
+const ALLOW_REGISTER = false;
 let AUTH_MODE = 'login';
 let authListenerBound = false;
 
