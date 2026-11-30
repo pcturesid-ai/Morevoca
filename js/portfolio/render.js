@@ -14,10 +14,12 @@ function renderBrand(s) {
   if (img) document.getElementById('heroImg').style.backgroundImage = `url("${img.replace(/"/g, '%22')}")`;
   const wa = s?.whatsapp, ig = s?.instagram;
   const links = [];
-  if (wa) links.push(`<a href="${waLink(wa, 'Halo, saya mau tanya soal jasa foto wedding')}" target="_blank" rel="noopener" class="flex items-center gap-3 p-4 rounded-2xl bg-white border border-slate-200 hover:border-brand-500">${icon('message-circle')}<span class="font-semibold text-sm">WhatsApp<br><span class="font-normal text-slate-500">${esc(wa)}</span></span></a>`);
-  if (ig) links.push(`<a href="https://instagram.com/${esc(ig.replace('@', ''))}" target="_blank" rel="noopener" class="flex items-center gap-3 p-4 rounded-2xl bg-white border border-slate-200 hover:border-brand-500">${icon('instagram')}<span class="font-semibold text-sm">Instagram<br><span class="font-normal text-slate-500">@${esc(ig.replace('@', ''))}</span></span></a>`);
-  if (s?.email) links.push(`<div class="flex items-center gap-3 p-4 rounded-2xl bg-white border border-slate-200">${icon('mail')}<span class="font-semibold text-sm">Email<br><span class="font-normal text-slate-500 select-all">${esc(s.email)}</span></span></div>`);
-  if (s?.address) links.push(`<div class="flex items-center gap-3 p-4 rounded-2xl bg-white border border-slate-200">${icon('map-pin')}<span class="font-semibold text-sm">Studio<br><span class="font-normal text-slate-500">${esc(s.address)}</span></span></div>`);
+  const card = 'flex items-center gap-3 p-4 rounded-2xl bg-white/10 border border-white/15 hover:bg-white/15 transition-colors';
+  const sub = 'font-normal text-slate-400';
+  if (wa) links.push(`<a href="${waLink(wa, 'Halo, saya mau tanya soal jasa foto wedding')}" target="_blank" rel="noopener" class="${card}">${icon('message-circle', 'w-5 h-5 shrink-0 text-brand-400')}<span class="font-semibold text-sm text-white">WhatsApp<br><span class="${sub}">${esc(wa)}</span></span></a>`);
+  if (ig) links.push(`<a href="https://instagram.com/${esc(ig.replace('@', ''))}" target="_blank" rel="noopener" class="${card}">${icon('instagram', 'w-5 h-5 shrink-0 text-brand-400')}<span class="font-semibold text-sm text-white">Instagram<br><span class="${sub}">@${esc(ig.replace('@', ''))}</span></span></a>`);
+  if (s?.email) links.push(`<div class="${card}">${icon('mail', 'w-5 h-5 shrink-0 text-brand-400')}<span class="font-semibold text-sm text-white">Email<br><span class="${sub} select-all">${esc(s.email)}</span></span></div>`);
+  if (s?.address) links.push(`<div class="${card}">${icon('map-pin', 'w-5 h-5 shrink-0 text-brand-400')}<span class="font-semibold text-sm text-white">Studio<br><span class="${sub}">${esc(s.address)}</span></span></div>`);
   document.getElementById('contactLinks').innerHTML = links.join('') || '<p class="text-sm text-slate-500">Kontak belum diisi.</p>';
   document.getElementById('heroWa').href = wa ? waLink(wa, 'Halo, saya mau tanya soal jasa foto wedding') : '#kontak';
 }
@@ -64,9 +66,13 @@ function renderTestimonials(list) {
   const el = document.getElementById('testiSlider');
   if (!list.length) { el.innerHTML = empty('Belum ada testimoni. Jadilah yang pertama!'); el.className = ''; return; }
   el.innerHTML = list.map((t) => `
-    <figure class="rounded-3xl bg-white border border-slate-200 p-6 flex flex-col">
-      <div class="text-amber-500 tracking-widest text-sm" aria-label="${t.rating} dari 5">${stars(t.rating)}</div>
-      <blockquote class="text-sm text-slate-700 mt-3 leading-relaxed flex-1">“${esc(t.message)}”</blockquote>
-      <figcaption class="mt-4 text-sm font-bold">${esc(t.name)}${t.event_type ? `<span class="block font-normal text-xs text-slate-500">${esc(t.event_type)}</span>` : ''}</figcaption>
+    <figure class=”rounded-3xl bg-white p-6 flex flex-col” style=”box-shadow:0 4px 32px rgba(194,65,12,.08)”>
+      <div class=”text-brand-600 font-extrabold text-4xl leading-none mb-1” style=”font-family:Georgia,serif”>”</div>
+      <div class=”text-amber-400 text-sm tracking-wide” aria-label=”${t.rating} dari 5”>${stars(t.rating)}</div>
+      <blockquote class=”text-sm text-slate-600 mt-3 leading-relaxed flex-1”>${esc(t.message)}</blockquote>
+      <figcaption class=”mt-5 pt-4 border-t border-slate-100 flex items-center gap-3”>
+        <div class=”w-9 h-9 rounded-full bg-brand-100 flex items-center justify-center text-brand-700 font-extrabold text-sm shrink-0”>${esc(t.name.charAt(0).toUpperCase())}</div>
+        <div><p class=”text-sm font-bold leading-tight”>${esc(t.name)}</p>${t.event_type ? `<p class=”text-xs text-slate-400 mt-0.5”>${esc(t.event_type)}</p>` : ''}</div>
+      </figcaption>
     </figure>`).join('');
 }

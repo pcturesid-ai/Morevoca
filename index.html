@@ -72,11 +72,21 @@
   </section>
 
   <!-- Testimoni -->
-  <section id="testimoni" class="bg-slate-50 py-16">
+  <section id="testimoni" class="py-20" style="background:#FFF7F4">
     <div class="max-w-6xl mx-auto">
-      <div class="px-4 flex items-end justify-between gap-4"><div><h2 class="text-2xl sm:text-3xl font-extrabold">Kata mereka</h2><p class="text-sm text-slate-500 mt-1">Cerita dari pasangan yang sudah kami foto.</p></div>
-      <button type="button" onclick="openTesti()" class="shrink-0 text-xs font-bold text-brand-600 underline underline-offset-4">Tulis testimoni</button></div>
-      <div id="testiSlider" class="slider mt-6 md:grid md:grid-cols-3 md:overflow-visible"></div>
+      <div class="px-4 text-center mb-10">
+        <div class="inline-flex items-center justify-center w-12 h-12 rounded-2xl mb-4" style="background:rgba(194,65,12,.12)">
+          <i data-lucide="quote" class="w-5 h-5 text-brand-600"></i>
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold">Kata mereka</h2>
+        <p class="text-sm text-slate-500 mt-2">Cerita dari pasangan yang sudah kami foto.</p>
+      </div>
+      <div id="testiSlider" class="slider mt-2 md:grid md:grid-cols-3 md:overflow-visible"></div>
+      <div class="text-center mt-8 px-4">
+        <button type="button" onclick="openTesti()" class="inline-flex items-center gap-2 px-6 py-3 rounded-full border-2 border-brand-600 text-brand-600 text-sm font-bold active:scale-95 transition-all">
+          <i data-lucide="pencil" class="w-4 h-4"></i>Tulis pengalamanmu
+        </button>
+      </div>
     </div>
   </section>
 
@@ -131,12 +141,25 @@
   </section>
 
   <!-- Kontak -->
-  <section id="kontak" class="bg-slate-50 py-14">
-    <div class="max-w-3xl mx-auto px-4"><h2 class="text-xl font-extrabold">Kontak</h2><div id="contactLinks" class="grid sm:grid-cols-2 gap-3 mt-5"></div></div>
+  <section id="kontak" class="py-20 bg-slate-900">
+    <div class="max-w-4xl mx-auto px-4">
+      <div class="text-center">
+        <p class="text-xs font-bold tracking-widest text-brand-400 uppercase mb-3">Hubungi kami</p>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white leading-tight">Siap abadikan<br>momen spesialmu?</h2>
+        <p class="text-slate-400 mt-4 text-[15px] max-w-md mx-auto">Ceritakan rencana acaramu — kami balas dalam 1×24 jam lewat WhatsApp.</p>
+        <a href="#tanya" class="inline-flex items-center gap-2 mt-7 px-7 py-3.5 rounded-full bg-brand-600 text-white font-bold text-sm active:scale-95 transition-transform">
+          <i data-lucide="send" class="w-4 h-4"></i>Tanya jadwal &amp; harga
+        </a>
+      </div>
+      <div id="contactLinks" class="grid sm:grid-cols-2 gap-3 mt-12 max-w-lg mx-auto"></div>
+    </div>
   </section>
 </main>
 
-<footer class="py-8 text-center text-xs text-slate-500 pb-28 md:pb-8">© <span id="yr"></span> <span data-brand>Morevoca</span> Photography</footer>
+<footer class="bg-slate-950 py-8 text-center pb-28 md:pb-8">
+  <img src="assets/brand/logo-white.png" alt="Morevoca" class="h-4 w-auto mx-auto mb-3" style="opacity:.4">
+  <p class="text-xs text-slate-600">© <span id="yr"></span> <span data-brand>Morevoca</span> Photography</p>
+</footer>
 
 <!-- Tab bawah (HP) -->
 <nav class="tabbar md:hidden fixed bottom-3 inset-x-3 z-40 rounded-2xl bg-white/95 backdrop-blur border border-slate-200 shadow-xl" style="margin-bottom: env(safe-area-inset-bottom, 0px)">
@@ -190,13 +213,13 @@
   </div>
 </div>
 
-<script src="js/config/env.js?v=6"></script>
-<script src="js/lib/supabase.js?v=6"></script>
-<script src="js/portfolio/util.js?v=6"></script>
-<script src="js/portfolio/api.js?v=6"></script>
-<script src="js/portfolio/render.js?v=6"></script>
-<script src="js/portfolio/lightbox.js?v=6"></script>
-<script src="js/portfolio/forms.js?v=6"></script>
-<script src="js/portfolio/main.js?v=6"></script>
+<script src="js/config/env.js?v=7"></script>
+<script src="js/lib/supabase.js?v=7"></script>
+<script src="js/portfolio/util.js?v=7"></script>
+<script src="js/portfolio/api.js?v=7"></script>
+<script src="js/portfolio/render.js?v=7"></script>
+<script src="js/portfolio/lightbox.js?v=7"></script>
+<script src="js/portfolio/forms.js?v=7"></script>
+<script src="js/portfolio/main.js?v=7"></script>
 </body>
 </html>
