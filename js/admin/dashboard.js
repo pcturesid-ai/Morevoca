@@ -84,8 +84,8 @@ function renderDashboardView() {
       <div class="pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity absolute -top-11 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-[10.5px] font-semibold px-2.5 py-1.5 rounded-lg whitespace-nowrap shadow-lg z-20">
         ${m.l}: ${m.v ? (m.v / 1e6).toFixed(1) + ' jt' : 'Rp 0'}
       </div>
-      <div class="w-full max-w-[26px] rounded-t-lg rounded-b-sm transition-all duration-300 cursor-pointer ${isLast ? 'bg-[#C2410C] shadow-[0_4px_12px_rgba(194,65,12,0.35)]' : 'bg-[#E2E8F0] group-hover:bg-[#F9A87A]'}" style="height:${pct}%"></div>
-      <span class="text-[11px] font-medium ${isLast ? 'text-[#C2410C] font-bold' : 'text-slate-400'} mt-2">${m.l}</span>
+      <div class="w-full max-w-[26px] rounded-t-lg rounded-b-sm transition-all duration-300 cursor-pointer ${isLast ? 'bg-[#DB2777] shadow-[0_4px_12px_rgba(219,39,119,0.35)]' : 'bg-[#E2E8F0] group-hover:bg-[#F9A8D4]'}" style="height:${pct}%"></div>
+      <span class="text-[11px] font-medium ${isLast ? 'text-[#DB2777] font-bold' : 'text-slate-400'} mt-2">${m.l}</span>
     </div>`;
   }).join('');
 
@@ -101,20 +101,20 @@ function renderDashboardView() {
         <p class="text-xs font-bold text-slate-800 truncate">${esc(p.client_name)}</p>
         <p class="text-[11.5px] text-slate-500 truncate">${esc(p.event_type)}${p.location ? ' · ' + esc(p.location) : ''}</p>
       </div>
-      <span class="shrink-0 text-[11px] font-bold text-[#C2410C] bg-orange-50 border border-orange-100 px-2 py-0.5 rounded-lg">${fmtDate(p.event_date, { day: 'numeric', month: 'short' })}</span>
+      <span class="shrink-0 text-[11px] font-bold text-[#DB2777] bg-pink-50 border border-pink-100 px-2 py-0.5 rounded-lg">${fmtDate(p.event_date, { day: 'numeric', month: 'short' })}</span>
     </button>`).join('<div class="border-t border-slate-50"></div>') || '<p class="text-xs text-slate-400 py-3">Belum ada jadwal liputan.</p>';
 
   /* ---- PERTANYAAN MASUK TERBARU ---- */
   const recentInq = store.inquiries.filter((x) => x.status === 'baru').slice(0, 4);
   const inqRows = recentInq.map((x) =>
     `<div class="flex items-start gap-3 py-3">
-      <div class="w-8 h-8 rounded-xl bg-orange-50 text-[#C2410C] flex items-center justify-center shrink-0 mt-0.5">
+      <div class="w-8 h-8 rounded-xl bg-pink-50 text-[#DB2777] flex items-center justify-center shrink-0 mt-0.5">
         <i data-lucide="inbox" class="w-4 h-4"></i>
       </div>
       <div class="flex-1 min-w-0">
         <div class="flex items-center justify-between gap-2">
           <p class="text-xs font-bold text-slate-800 truncate">${esc(x.name)}</p>
-          <span class="w-2 h-2 rounded-full bg-[#C2410C] shrink-0"></span>
+          <span class="w-2 h-2 rounded-full bg-[#DB2777] shrink-0"></span>
         </div>
         <p class="text-[11.5px] text-slate-500 mt-0.5 leading-snug truncate">${esc(x.event_type || 'Jenis acara belum diisi')}${x.event_date ? ' · ' + fmtDate(x.event_date, { day: 'numeric', month: 'short' }) : ''}</p>
         <span class="text-[10.5px] text-slate-400 mt-1 block">${new Date(x.created_at).toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' })}</span>
@@ -125,7 +125,7 @@ function renderDashboardView() {
 
     <!-- BARIS 1: 4 KPI Cards -->
     <section class="grid grid-cols-2 xl:grid-cols-4 gap-4">
-      ${kpi('inbox',       'bg-[#C2410C]',   'shadow-[0_6px_14px_rgba(194,65,12,0.28)]',   'Pertanyaan Baru',       newInq,                    'Belum ditindaklanjuti',    'inquiries', '')}
+      ${kpi('inbox',       'bg-[#DB2777]',   'shadow-[0_6px_14px_rgba(219,39,119,0.28)]',   'Pertanyaan Baru',       newInq,                    'Belum ditindaklanjuti',    'inquiries', '')}
       ${kpi('folder-heart','bg-emerald-500', 'shadow-[0_6px_14px_rgba(16,185,129,0.28)]', 'Proyek Aktif',          active.length,             'Sedang berjalan',           'projects',  '')}
       ${kpi('wallet',      'bg-sky-500',     'shadow-[0_6px_14px_rgba(14,165,233,0.28)]', 'Pemasukan Bulan Ini',   formatRupiah(incomeMonth),  'Total pembayaran masuk',    'projects',  trend(incomeMonth, incomePrev))}
       ${kpi('hourglass',   'bg-amber-500',   'shadow-[0_6px_14px_rgba(245,158,11,0.28)]', 'Sisa Tagihan Klien',    formatRupiah(receivable),   'Belum dibayar klien aktif', 'projects',  '')}
@@ -143,12 +143,12 @@ function renderDashboardView() {
             <span class="text-[15px] font-extrabold text-slate-900">${store.projects.length}</span>
           </div>
           <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden mt-2.5">
-            <div class="h-full bg-gradient-to-r from-[#C2410C] to-[#EA580C] rounded-full transition-all duration-500" style="width:${store.projects.length ? Math.round((sl / store.projects.length) * 100) : 0}%"></div>
+            <div class="h-full bg-gradient-to-r from-[#DB2777] to-[#EC4899] rounded-full transition-all duration-500" style="width:${store.projects.length ? Math.round((sl / store.projects.length) * 100) : 0}%"></div>
           </div>
           <div class="mt-5 space-y-3">${statusRows}</div>
         </div>
         <div class="pt-4 mt-4 border-t border-slate-100">
-          <button onclick="switchTab('projects')" class="inline-flex items-center gap-1 text-xs font-semibold text-[#C2410C] hover:text-[#9A3412] transition-colors">Lihat semua proyek <span>→</span></button>
+          <button onclick="switchTab('projects')" class="inline-flex items-center gap-1 text-xs font-semibold text-[#DB2777] hover:text-[#9D174D] transition-colors">Lihat semua proyek <span>→</span></button>
         </div>
       </div>
 
@@ -174,13 +174,13 @@ function renderDashboardView() {
               </div>
               <svg class="w-12 h-12 -rotate-90 shrink-0" viewBox="0 0 48 48">
                 <circle cx="24" cy="24" r="${r}" fill="none" stroke="#E2E8F0" stroke-width="5.5"/>
-                <circle cx="24" cy="24" r="${r}" fill="none" stroke="#C2410C" stroke-width="5.5" stroke-linecap="round" stroke-dasharray="${circ}" stroke-dashoffset="${dashOff}" class="transition-all duration-500"/>
+                <circle cx="24" cy="24" r="${r}" fill="none" stroke="#DB2777" stroke-width="5.5" stroke-linecap="round" stroke-dasharray="${circ}" stroke-dashoffset="${dashOff}" class="transition-all duration-500"/>
               </svg>
             </div>
           </div>
         </div>
         <div class="pt-4 mt-4 border-t border-slate-100">
-          <button onclick="switchTab('projects')" class="inline-flex items-center gap-1 text-xs font-semibold text-[#C2410C] hover:text-[#9A3412] transition-colors">Detail proyek <span>→</span></button>
+          <button onclick="switchTab('projects')" class="inline-flex items-center gap-1 text-xs font-semibold text-[#DB2777] hover:text-[#9D174D] transition-colors">Detail proyek <span>→</span></button>
         </div>
       </div>
 
@@ -195,7 +195,7 @@ function renderDashboardView() {
           <div class="mt-4 h-[108px] flex items-end justify-between gap-2 pt-4">${bars}</div>
         </div>
         <div class="pt-4 mt-4 border-t border-slate-100">
-          <button onclick="switchTab('projects')" class="inline-flex items-center gap-1 text-xs font-semibold text-[#C2410C] hover:text-[#9A3412] transition-colors">Lihat pembayaran <span>→</span></button>
+          <button onclick="switchTab('projects')" class="inline-flex items-center gap-1 text-xs font-semibold text-[#DB2777] hover:text-[#9D174D] transition-colors">Lihat pembayaran <span>→</span></button>
         </div>
       </div>
 
@@ -211,7 +211,7 @@ function renderDashboardView() {
             <h3 class="text-[15px] font-bold text-slate-900">Jadwal Liputan Terdekat</h3>
             <p class="text-xs text-slate-400 mt-0.5">Proyek mendatang yang belum selesai</p>
           </div>
-          <button onclick="switchTab('calendar')" class="text-xs font-semibold text-[#C2410C] hover:underline">Kalender →</button>
+          <button onclick="switchTab('calendar')" class="text-xs font-semibold text-[#DB2777] hover:underline">Kalender →</button>
         </div>
         <div class="divide-y divide-slate-50">${jadwalRows}</div>
       </div>
@@ -223,7 +223,7 @@ function renderDashboardView() {
             <h3 class="text-[15px] font-bold text-slate-900">Pertanyaan Baru</h3>
             <p class="text-[11px] text-slate-400 mt-0.5">Belum ditindaklanjuti</p>
           </div>
-          <button onclick="switchTab('inquiries')" class="text-xs font-semibold text-[#C2410C] hover:underline">Lihat semua →</button>
+          <button onclick="switchTab('inquiries')" class="text-xs font-semibold text-[#DB2777] hover:underline">Lihat semua →</button>
         </div>
         <div class="max-h-[300px] overflow-y-auto divide-y divide-slate-50">${inqRows}</div>
       </div>

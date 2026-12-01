@@ -4,7 +4,7 @@ function renderProjectsView() {
   const f = PROJ_FILTER;
   const list = store.projects.filter((p) => f === 'semua' ? true : f === 'aktif' ? !['selesai', 'batal'].includes(p.status) : p.status === f);
   const chips = [['aktif', 'Aktif'], ['booking', 'Booking'], ['dp', 'DP masuk'], ['editing', 'Editing'], ['selesai', 'Selesai'], ['batal', 'Batal'], ['semua', 'Semua']].map(([v, l]) =>
-    `<button onclick="PROJ_FILTER='${v}';renderApp()" class="shrink-0 px-3.5 py-2 rounded-full text-xs font-semibold border ${f === v ? 'bg-[#C2410C] text-white border-[#C2410C]' : 'bg-white text-slate-600 border-slate-200'}">${l}</button>`).join('');
+    `<button onclick="PROJ_FILTER='${v}';renderApp()" class="shrink-0 px-3.5 py-2 rounded-full text-xs font-semibold border ${f === v ? 'bg-[#DB2777] text-white border-[#DB2777]' : 'bg-white text-slate-600 border-slate-200'}">${l}</button>`).join('');
   return `<div class="animate-fade-in">${pageHead('Proyek & Klien', 'Klien yang sudah booking: jadwal, harga, DP dan pelunasan.', addBtn('Proyek baru', 'openProjectForm()'))}
     <div class="flex gap-2 overflow-x-auto pb-3">${chips}</div>
     <div class="grid md:grid-cols-2 xl:grid-cols-3 gap-4">${list.map((p) => {
@@ -14,7 +14,7 @@ function renderProjectsView() {
           <p class="text-xs text-slate-500 mt-0.5">${esc(p.event_type)}${p.event_date ? ' · ' + esc(fmtDate(p.event_date)) : ''}</p>${p.location ? `<p class="text-xs text-slate-400 truncate">${esc(p.location)}</p>` : ''}</div>
           <span class="shrink-0 text-[11px] font-bold px-2.5 py-1 rounded-lg ${st[1]}">${st[0]}</span></div>
         <div class="mt-4"><div class="flex justify-between text-[11px] font-semibold text-slate-500"><span>Terbayar ${formatRupiah(paid)}</span><span>${pct}%</span></div>
-          <div class="h-2 rounded-full bg-slate-100 mt-1.5 overflow-hidden"><div class="h-full bg-[#C2410C] rounded-full" style="width:${pct}%"></div></div>
+          <div class="h-2 rounded-full bg-slate-100 mt-1.5 overflow-hidden"><div class="h-full bg-[#DB2777] rounded-full" style="width:${pct}%"></div></div>
           <p class="text-[11px] text-slate-400 mt-1.5">Total ${formatRupiah(p.price)}${p.price > paid ? ' · sisa ' + formatRupiah(p.price - paid) : ' · lunas'}</p></div></button>`; }).join('') || `<div class="md:col-span-2 xl:col-span-3">${emptyBox('Belum ada proyek di tampilan ini.')}</div>`}</div></div>`;
 }
 
@@ -27,7 +27,7 @@ function openProjectForm(id, inquiryId) {
   const pkg = store.packages.find((x) => x.id === p.package_id);
   if (!id && pkg) { p.price = pkg.price; p.dp_percent = pkg.dp_percent; }
   PF = { event: p.event_type, pkg: p.package_id, status: p.status, inquiryId: inquiryId || p.inquiry_id || null };
-  const chip = (cls, on, attrs, label) => `<button type="button" ${attrs} class="${cls} px-3.5 py-2 rounded-full border text-xs font-semibold ${on ? 'bg-[#C2410C] text-white border-[#C2410C]' : 'bg-white text-slate-600 border-slate-200'}">${label}</button>`;
+  const chip = (cls, on, attrs, label) => `<button type="button" ${attrs} class="${cls} px-3.5 py-2 rounded-full border text-xs font-semibold ${on ? 'bg-[#DB2777] text-white border-[#DB2777]' : 'bg-white text-slate-600 border-slate-200'}">${label}</button>`;
   openSheet(id ? 'Ubah proyek' : 'Proyek baru', `<form onsubmit="saveProject(event,'${id || ''}')" class="space-y-4">
     ${field('Nama klien / pasangan', `<input name="client" required maxlength="100" value="${esc(p.client_name)}" class="${INPUT}" placeholder="Rina & Dimas">`)}
     ${field('WhatsApp', `<input name="wa" inputmode="tel" value="${esc(p.whatsapp || '')}" class="${INPUT}" placeholder="08xxxxxxxxxx">`)}
@@ -36,7 +36,7 @@ function openProjectForm(id, inquiryId) {
     ${field('Lokasi', `<input name="location" maxlength="120" value="${esc(p.location || '')}" class="${INPUT}">`)}
     <div><span class="text-xs font-bold text-slate-700">Paket</span><div class="flex flex-wrap gap-2 mt-2">${store.packages.map((x) => chip('pf-pk', x.id === p.package_id, `data-v="${x.id}" onclick="pfPick('pk',this)"`, esc(x.name))).join('') || '<span class="text-xs text-slate-400">Belum ada paket</span>'}</div></div>
     <div class="grid grid-cols-2 gap-3">${field('Harga (Rp)', `<input name="price" required inputmode="numeric" oninput="rpInput(this);pfDp()" value="${p.price ? Number(p.price).toLocaleString('id-ID') : ''}" class="${INPUT}">`)}${field('DP minimal (%)', `<input name="dp" type="number" min="0" max="100" required oninput="pfDp()" value="${p.dp_percent}" class="${INPUT}">`)}</div>
-    <p id="pfDpInfo" class="text-xs font-semibold text-[#C2410C]"></p>
+    <p id="pfDpInfo" class="text-xs font-semibold text-[#DB2777]"></p>
     ${id ? `<div><span class="text-xs font-bold text-slate-700">Status</span><div class="flex flex-wrap gap-2 mt-2">${Object.entries(PROJ_STATUS).map(([k, v]) => chip('pf-st', k === p.status, `data-v="${k}" onclick="pfPick('st',this)"`, v[0])).join('')}</div></div>` : ''}
     ${field('Catatan', `<textarea name="notes" rows="3" class="${INPUT}">${esc(p.notes || '')}</textarea>`)}
     <button class="w-full py-3 rounded-xl ${BTN} text-sm font-bold">Simpan</button></form>`, true);
@@ -44,10 +44,10 @@ function openProjectForm(id, inquiryId) {
 }
 function pfPick(kind, btn) {
   const cls = { ev: 'pf-ev', pk: 'pf-pk', st: 'pf-st' }[kind];
-  const was = btn.classList.contains('bg-[#C2410C]');
+  const was = btn.classList.contains('bg-[#DB2777]');
   document.querySelectorAll('.' + cls).forEach((b) => (b.className = `${cls} px-3.5 py-2 rounded-full border text-xs font-semibold bg-white text-slate-600 border-slate-200`));
   const on = kind === 'pk' && was ? false : true;
-  if (on) btn.className = `${cls} px-3.5 py-2 rounded-full border text-xs font-semibold bg-[#C2410C] text-white border-[#C2410C]`;
+  if (on) btn.className = `${cls} px-3.5 py-2 rounded-full border text-xs font-semibold bg-[#DB2777] text-white border-[#DB2777]`;
   const v = on ? btn.dataset.v : null;
   if (kind === 'ev') PF.event = v; if (kind === 'st') PF.status = v;
   if (kind === 'pk') { PF.pkg = v; const pk = store.packages.find((x) => x.id === v); const f = document.querySelector('#sheet form'); if (pk && f) { f.price.value = Number(pk.price).toLocaleString('id-ID'); f.dp.value = pk.dp_percent; pfDp(); } }
@@ -74,7 +74,7 @@ function openProjectDetail(id) {
     <div class="grid grid-cols-3 gap-2 mt-4 text-center">
       <div class="rounded-xl bg-slate-50 p-3"><p class="text-[10px] text-slate-500 font-semibold">Total</p><p class="text-sm font-extrabold">${formatRupiah(p.price)}</p></div>
       <div class="rounded-xl bg-emerald-50 p-3"><p class="text-[10px] text-emerald-700 font-semibold">Terbayar</p><p class="text-sm font-extrabold text-emerald-700">${formatRupiah(paid)}</p></div>
-      <div class="rounded-xl ${p.price > paid ? 'bg-orange-50' : 'bg-emerald-50'} p-3"><p class="text-[10px] text-slate-500 font-semibold">Sisa</p><p class="text-sm font-extrabold">${formatRupiah(Math.max(0, p.price - paid))}</p></div></div>
+      <div class="rounded-xl ${p.price > paid ? 'bg-pink-50' : 'bg-emerald-50'} p-3"><p class="text-[10px] text-slate-500 font-semibold">Sisa</p><p class="text-sm font-extrabold">${formatRupiah(Math.max(0, p.price - paid))}</p></div></div>
     <p class="text-[11px] text-slate-500 mt-2">DP minimal ${p.dp_percent}% = ${formatRupiah(dpMin)} ${paid >= dpMin && dpMin > 0 ? '· <span class="text-emerald-600 font-semibold">DP terpenuhi</span>' : ''}</p>
     ${p.notes ? `<p class="text-sm text-slate-600 mt-3 whitespace-pre-line">${esc(p.notes)}</p>` : ''}
     <div class="mt-5"><h4 class="text-sm font-bold">Pembayaran</h4>

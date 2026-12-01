@@ -1,7 +1,7 @@
 /* Data asli dari Supabase untuk halaman admin. */
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const BTN = 'bg-[#C2410C] hover:bg-[#9A3412] text-white';
-const INPUT = 'w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#C2410C]/20 focus:border-[#C2410C]';
+const BTN = 'bg-[#DB2777] hover:bg-[#9D174D] text-white';
+const INPUT = 'w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-[#DB2777]/20 focus:border-[#DB2777]';
 const EVENT_TYPES = ['Pernikahan', 'Akad', 'Resepsi', 'Prewedding', 'Lamaran', 'Lainnya'];
 
 const store = { albums: [], photos: {}, packages: [], testimonials: [], inquiries: [], projects: [], payments: [], settings: null, user: null };
