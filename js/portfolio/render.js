@@ -66,8 +66,8 @@ function renderTestimonials(list) {
   const el = document.getElementById('testiSlider');
   if (!list.length) { el.innerHTML = empty('Belum ada testimoni. Jadilah yang pertama!'); el.className = ''; return; }
   el.innerHTML = list.map((t) => `
-    <figure class=”rounded-3xl bg-white p-6 flex flex-col” style=”box-shadow:0 4px 32px rgba(194,65,12,.08)”>
-      <div class=”text-brand-600 font-extrabold text-4xl leading-none mb-1” style=”font-family:Georgia,serif”>”</div>
+    <figure class=”rounded-3xl bg-white p-6 flex flex-col” style=”box-shadow:0 4px 32px rgba(219,39,119,.08)”>
+      <div class=”text-brand-600 text-5xl leading-none mb-1”>”</div>
       <div class=”text-amber-400 text-sm tracking-wide” aria-label=”${t.rating} dari 5”>${stars(t.rating)}</div>
       <blockquote class=”text-sm text-slate-600 mt-3 leading-relaxed flex-1”>${esc(t.message)}</blockquote>
       <figcaption class=”mt-5 pt-4 border-t border-slate-100 flex items-center gap-3”>

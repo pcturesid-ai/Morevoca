@@ -5,16 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>Morevoca — Wedding Photography</title>
 <meta name="description" content="Fotografer wedding: album karya, paket dan harga, testimoni klien. Tanya langsung lewat WhatsApp." />
-<meta name="theme-color" content="#C2410C" />
+<meta name="theme-color" content="#DB2777" />
 <link rel="icon" href="assets/brand/favicon-64.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Infant:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Great+Vibes&display=swap" rel="stylesheet" />
 <script src="https://cdn.tailwindcss.com/3.4.17"></script>
 <script src="js/config/tailwind.config.js"></script>
 <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<link rel="stylesheet" href="assets/css/portfolio.css?v=4" />
+<link rel="stylesheet" href="assets/css/portfolio.css?v=5" />
 <style>
 #hdr { transition: background .25s, box-shadow .25s; } #hdr.solid { background: #fff; box-shadow: 0 1px 0 #e2e8f0; } #hdr.solid .hl { color: #1e293b; } #hdr .hl { color: #fff; } #hdr.solid .logo-w { display: none; } #hdr:not(.solid) .logo-b { display: none; }
 </style>
@@ -37,10 +37,10 @@
 <main id="top">
   <!-- Hero -->
   <section class="relative min-h-[88svh] flex items-end text-white overflow-hidden bg-slate-900">
-    <div id="heroImg" class="absolute inset-0 bg-cover bg-center" style="background-image: linear-gradient(135deg,#7c2d12,#C2410C 55%,#fb923c)"></div>
+    <div id="heroImg" class="absolute inset-0 bg-cover bg-center" style="background-image: linear-gradient(135deg,#831843,#DB2777 55%,#F472B6)"></div>
     <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/30 to-black/20"></div>
     <div class="relative max-w-6xl mx-auto w-full px-4 pb-14 pt-32">
-      <p class="text-xs font-semibold tracking-wide text-orange-200" data-brand>Morevoca</p>
+      <p class="text-sm font-normal text-pink-100" data-brand>Morevoca</p>
       <h1 id="heroTitle" class="text-[34px] sm:text-5xl font-extrabold leading-[1.15] mt-2 max-w-2xl text-balance">Momen pernikahanmu, diabadikan dengan hangat</h1>
       <p id="heroSub" class="mt-4 text-[15px] text-white/85 max-w-xl"></p>
       <div class="mt-7 flex flex-wrap gap-3">
@@ -58,7 +58,7 @@
   </section>
 
   <!-- Tentang -->
-  <section id="tentang" class="bg-orange-50/70 py-16">
+  <section id="tentang" class="py-16 bg-brand-100">
     <div class="max-w-3xl mx-auto px-4">
       <h2 class="text-2xl sm:text-3xl font-extrabold">Tentang kami</h2>
       <p id="aboutText" class="mt-4 text-[15px] leading-relaxed text-slate-700 whitespace-pre-line"></p>
@@ -72,10 +72,10 @@
   </section>
 
   <!-- Testimoni -->
-  <section id="testimoni" class="py-20" style="background:#FFF7F4">
+  <section id="testimoni" class="py-20" style="background:#FDF2F8">
     <div class="max-w-6xl mx-auto">
       <div class="px-4 text-center mb-10">
-        <div class="inline-flex items-center justify-center w-12 h-12 rounded-2xl mb-4" style="background:rgba(194,65,12,.12)">
+        <div class="inline-flex items-center justify-center w-12 h-12 rounded-2xl mb-4" style="background:rgba(219,39,119,.12)">
           <i data-lucide="quote" class="w-5 h-5 text-brand-600"></i>
         </div>
         <h2 class="text-2xl sm:text-3xl font-extrabold">Kata mereka</h2>
@@ -91,11 +91,11 @@
   </section>
 
   <!-- Tanya -->
-  <section id="tanya" class="py-20" style="background:linear-gradient(to bottom,#fff9f7 0%,#ffffff 100%)">
+  <section id="tanya" class="py-20" style="background:linear-gradient(to bottom,#FCE7F3 0%,#FDF2F8 100%)">
     <div class="max-w-lg mx-auto px-4">
       <!-- Header -->
       <div class="text-center mb-10">
-        <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-brand-600 text-white mb-5" style="box-shadow:0 8px 24px rgba(194,65,12,.35)">
+        <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-brand-600 text-white mb-5" style="box-shadow:0 8px 24px rgba(219,39,119,.35)">
           <i data-lucide="message-circle" class="w-7 h-7"></i>
         </div>
         <h2 class="text-2xl sm:text-3xl font-extrabold">Tanya jadwal &amp; harga</h2>
@@ -213,13 +213,13 @@
   </div>
 </div>
 
-<script src="js/config/env.js?v=7"></script>
-<script src="js/lib/supabase.js?v=7"></script>
-<script src="js/portfolio/util.js?v=7"></script>
-<script src="js/portfolio/api.js?v=7"></script>
-<script src="js/portfolio/render.js?v=7"></script>
-<script src="js/portfolio/lightbox.js?v=7"></script>
-<script src="js/portfolio/forms.js?v=7"></script>
-<script src="js/portfolio/main.js?v=7"></script>
+<script src="js/config/env.js?v=8"></script>
+<script src="js/lib/supabase.js?v=8"></script>
+<script src="js/portfolio/util.js?v=8"></script>
+<script src="js/portfolio/api.js?v=8"></script>
+<script src="js/portfolio/render.js?v=8"></script>
+<script src="js/portfolio/lightbox.js?v=8"></script>
+<script src="js/portfolio/forms.js?v=8"></script>
+<script src="js/portfolio/main.js?v=8"></script>
 </body>
 </html>

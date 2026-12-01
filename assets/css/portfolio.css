@@ -1,12 +1,30 @@
 html { scroll-behavior: smooth; scroll-padding-top: 72px; }
-body { background: #FFFFFF; color: #1e293b; color-scheme: light; font-family: "Montserrat", system-ui, sans-serif; }
-h1, h2, h3, h4, .font-display { font-family: "Poppins", "Montserrat", sans-serif; }
+body { background: #FDF2F8; color: #1e293b; color-scheme: light; font-family: "Cormorant Infant", Georgia, serif; font-size: 17px; line-height: 1.65; }
+h1, h2, h3, h4, .font-display { font-family: "Cormorant Infant", Georgia, serif; line-height: 1.2; }
+
+/* Great Vibes untuk judul hero & nama brand */
+[data-brand] { font-family: "Great Vibes", cursive; }
+#heroTitle  { font-family: "Great Vibes", cursive; font-weight: 400; font-size: clamp(2.4rem, 9vw, 3.75rem); line-height: 1.15; letter-spacing: .01em; }
+
+/* Elemen UI kecil tetap pakai sistem agar terbaca */
+.tabbar, .tabbar a, .chip { font-family: system-ui, -apple-system, sans-serif; }
+.tabbar { padding-bottom: env(safe-area-inset-bottom, 0px); }
+
+/* Slider */
 .slider { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 16px 18px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
 .slider::-webkit-scrollbar { display: none; }
 .slider > * { scroll-snap-align: center; flex: 0 0 min(82%, 340px); }
+
+/* Chip filter */
 .chip { transition: all .15s; }
-.chip[aria-pressed="true"], .chip.on { background: #C2410C; color: #fff; border-color: #C2410C; }
-.tabbar { padding-bottom: env(safe-area-inset-bottom, 0px); }
-.fade-img { opacity: 0; transition: opacity .4s; } .fade-img.loaded { opacity: 1; }
+.chip[aria-pressed="true"], .chip.on { background: #DB2777; color: #fff; border-color: #DB2777; }
+
+/* Lazy-load */
+.fade-img { opacity: 0; transition: opacity .4s; }
+.fade-img.loaded { opacity: 1; }
 [hidden] { display: none !important; }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .fade-img { transition: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .fade-img { transition: none; }
+}
