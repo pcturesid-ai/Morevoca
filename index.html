@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>Morevoca — Wedding Photography</title>
 <meta name="description" content="Fotografer wedding: album karya, paket dan harga, testimoni klien. Tanya langsung lewat WhatsApp." />
-<meta name="theme-color" content="#DB2777" />
+<meta name="theme-color" content="#EA580C" />
 <link rel="icon" href="assets/brand/favicon-64.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -14,7 +14,7 @@
 <script src="js/config/tailwind.config.js"></script>
 <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<link rel="stylesheet" href="assets/css/portfolio.css?v=5" />
+<link rel="stylesheet" href="assets/css/portfolio.css?v=6" />
 <style>
 #hdr { transition: background .25s, box-shadow .25s; } #hdr.solid { background: #fff; box-shadow: 0 1px 0 #e2e8f0; } #hdr.solid .hl { color: #1e293b; } #hdr .hl { color: #fff; } #hdr.solid .logo-w { display: none; } #hdr:not(.solid) .logo-b { display: none; }
 </style>
@@ -37,15 +37,30 @@
 <main id="top">
   <!-- Hero -->
   <section class="relative min-h-[88svh] flex items-end text-white overflow-hidden bg-slate-900">
-    <div id="heroImg" class="absolute inset-0 bg-cover bg-center" style="background-image: linear-gradient(135deg,#831843,#DB2777 55%,#F472B6)"></div>
-    <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/30 to-black/20"></div>
-    <div class="relative max-w-6xl mx-auto w-full px-4 pb-14 pt-32">
-      <p class="text-sm font-normal text-pink-100" data-brand>Morevoca</p>
+    <div id="heroImg" class="absolute inset-0 bg-cover bg-center" style="background-image: linear-gradient(135deg,#431407,#EA580C 55%,#FDBA74)"></div>
+    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/35 to-black/15"></div>
+    <div class="relative max-w-6xl mx-auto w-full px-4 pb-10 pt-32">
+      <p class="text-sm font-normal text-orange-100" data-brand>Morevoca</p>
       <h1 id="heroTitle" class="text-[34px] sm:text-5xl font-extrabold leading-[1.15] mt-2 max-w-2xl text-balance">Momen pernikahanmu, diabadikan dengan hangat</h1>
       <p id="heroSub" class="mt-4 text-[15px] text-white/85 max-w-xl"></p>
       <div class="mt-7 flex flex-wrap gap-3">
         <a href="#album" class="px-6 py-3.5 rounded-full bg-brand-600 text-white text-sm font-bold">Lihat album</a>
         <a id="heroWa" href="#kontak" rel="noopener" class="px-6 py-3.5 rounded-full bg-white/15 backdrop-blur border border-white/40 text-white text-sm font-bold">Chat WhatsApp</a>
+      </div>
+      <!-- Stats bar -->
+      <div class="mt-10 flex flex-wrap gap-3">
+        <div class="hero-stat rounded-2xl px-5 py-3 text-center min-w-[90px]">
+          <p class="text-xl font-extrabold text-white">200+</p>
+          <p class="text-[11px] text-white/70 mt-0.5">Pasangan</p>
+        </div>
+        <div class="hero-stat rounded-2xl px-5 py-3 text-center min-w-[90px]">
+          <p class="text-xl font-extrabold text-white">5 Thn</p>
+          <p class="text-[11px] text-white/70 mt-0.5">Pengalaman</p>
+        </div>
+        <div class="hero-stat rounded-2xl px-5 py-3 text-center min-w-[90px]">
+          <p class="text-xl font-extrabold text-white">4.9 ★</p>
+          <p class="text-[11px] text-white/70 mt-0.5">Rating klien</p>
+        </div>
       </div>
     </div>
   </section>
@@ -58,10 +73,26 @@
   </section>
 
   <!-- Tentang -->
-  <section id="tentang" class="py-16 bg-brand-100">
-    <div class="max-w-3xl mx-auto px-4">
-      <h2 class="text-2xl sm:text-3xl font-extrabold">Tentang kami</h2>
-      <p id="aboutText" class="mt-4 text-[15px] leading-relaxed text-slate-700 whitespace-pre-line"></p>
+  <section id="tentang" class="py-20 bg-brand-100 relative overflow-hidden">
+    <!-- Dekorasi lingkaran latar -->
+    <div class="absolute -top-20 -right-20 w-64 h-64 rounded-full bg-brand-200/40 pointer-events-none"></div>
+    <div class="absolute -bottom-16 -left-16 w-48 h-48 rounded-full bg-brand-200/30 pointer-events-none"></div>
+    <div class="max-w-4xl mx-auto px-4 relative">
+      <div class="flex flex-col md:flex-row md:items-start md:gap-16">
+        <!-- Label samping -->
+        <div class="md:w-1/3 mb-6 md:mb-0 shrink-0">
+          <span class="inline-block text-[11px] font-bold tracking-widest text-brand-700 uppercase mb-3">Siapa kami</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold leading-tight">Tentang<br>Morevoca</h2>
+          <div class="mt-4 w-10 h-1 rounded-full bg-brand-600"></div>
+        </div>
+        <!-- Teks -->
+        <div class="md:flex-1">
+          <p id="aboutText" class="text-[15px] leading-relaxed text-slate-700 whitespace-pre-line"></p>
+          <a href="#tanya" class="inline-flex items-center gap-2 mt-7 text-sm font-bold text-brand-700 hover:text-brand-800 transition-colors">
+            Kenalan lebih jauh <span class="text-base">→</span>
+          </a>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -72,10 +103,10 @@
   </section>
 
   <!-- Testimoni -->
-  <section id="testimoni" class="py-20" style="background:#FDF2F8">
+  <section id="testimoni" class="py-20" style="background:#FFF7ED">
     <div class="max-w-6xl mx-auto">
       <div class="px-4 text-center mb-10">
-        <div class="inline-flex items-center justify-center w-12 h-12 rounded-2xl mb-4" style="background:rgba(219,39,119,.12)">
+        <div class="inline-flex items-center justify-center w-12 h-12 rounded-2xl mb-4" style="background:rgba(234,88,12,.10)">
           <i data-lucide="quote" class="w-5 h-5 text-brand-600"></i>
         </div>
         <h2 class="text-2xl sm:text-3xl font-extrabold">Kata mereka</h2>
@@ -83,7 +114,7 @@
       </div>
       <div id="testiSlider" class="slider mt-2 md:grid md:grid-cols-3 md:overflow-visible"></div>
       <div class="text-center mt-8 px-4">
-        <button type="button" onclick="openTesti()" class="inline-flex items-center gap-2 px-6 py-3 rounded-full border-2 border-brand-600 text-brand-600 text-sm font-bold active:scale-95 transition-all">
+        <button type="button" onclick="openTesti()" class="inline-flex items-center gap-2 px-6 py-3 rounded-full border-2 border-brand-600 text-brand-700 text-sm font-bold active:scale-95 transition-all">
           <i data-lucide="pencil" class="w-4 h-4"></i>Tulis pengalamanmu
         </button>
       </div>
@@ -91,11 +122,11 @@
   </section>
 
   <!-- Tanya -->
-  <section id="tanya" class="py-20" style="background:linear-gradient(to bottom,#FCE7F3 0%,#FDF2F8 100%)">
+  <section id="tanya" class="py-20" style="background:linear-gradient(to bottom,#FFEDD5 0%,#FFFBF7 100%)">
     <div class="max-w-lg mx-auto px-4">
       <!-- Header -->
       <div class="text-center mb-10">
-        <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-brand-600 text-white mb-5" style="box-shadow:0 8px 24px rgba(219,39,119,.35)">
+        <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-brand-600 text-white mb-5" style="box-shadow:0 8px 24px rgba(234,88,12,.35)">
           <i data-lucide="message-circle" class="w-7 h-7"></i>
         </div>
         <h2 class="text-2xl sm:text-3xl font-extrabold">Tanya jadwal &amp; harga</h2>
@@ -144,7 +175,7 @@
   <section id="kontak" class="py-20 bg-slate-900">
     <div class="max-w-4xl mx-auto px-4">
       <div class="text-center">
-        <p class="text-xs font-bold tracking-widest text-brand-400 uppercase mb-3">Hubungi kami</p>
+        <p class="text-xs font-bold tracking-widest text-orange-400 uppercase mb-3">Hubungi kami</p>
         <h2 class="text-3xl sm:text-4xl font-extrabold text-white leading-tight">Siap abadikan<br>momen spesialmu?</h2>
         <p class="text-slate-400 mt-4 text-[15px] max-w-md mx-auto">Ceritakan rencana acaramu — kami balas dalam 1×24 jam lewat WhatsApp.</p>
         <a href="#tanya" class="inline-flex items-center gap-2 mt-7 px-7 py-3.5 rounded-full bg-brand-600 text-white font-bold text-sm active:scale-95 transition-transform">
@@ -213,13 +244,13 @@
   </div>
 </div>
 
-<script src="js/config/env.js?v=8"></script>
-<script src="js/lib/supabase.js?v=8"></script>
-<script src="js/portfolio/util.js?v=8"></script>
-<script src="js/portfolio/api.js?v=8"></script>
-<script src="js/portfolio/render.js?v=8"></script>
-<script src="js/portfolio/lightbox.js?v=8"></script>
-<script src="js/portfolio/forms.js?v=8"></script>
-<script src="js/portfolio/main.js?v=8"></script>
+<script src="js/config/env.js?v=9"></script>
+<script src="js/lib/supabase.js?v=9"></script>
+<script src="js/portfolio/util.js?v=9"></script>
+<script src="js/portfolio/api.js?v=9"></script>
+<script src="js/portfolio/render.js?v=9"></script>
+<script src="js/portfolio/lightbox.js?v=9"></script>
+<script src="js/portfolio/forms.js?v=9"></script>
+<script src="js/portfolio/main.js?v=9"></script>
 </body>
 </html>

@@ -54,7 +54,7 @@ document.addEventListener('click', (e) => {
 /* Notifikasi: pertanyaan baru, testimoni menunggu, liputan 7 hari ke depan */
 function getNotifications() {
   const out = [];
-  store.inquiries.filter((x) => x.status === 'baru').forEach((x) => out.push({ icon: 'inbox', color: 'bg-orange-50 text-orange-700', title: 'Pertanyaan baru dari ' + x.name, desc: x.event_type || 'Jenis acara belum diisi', go: 'inquiries' }));
+  store.inquiries.filter((x) => x.status === 'baru').forEach((x) => out.push({ icon: 'inbox', color: 'bg-pink-50 text-pink-700', title: 'Pertanyaan baru dari ' + x.name, desc: x.event_type || 'Jenis acara belum diisi', go: 'inquiries' }));
   store.testimonials.filter((x) => x.status === 'pending').forEach((x) => out.push({ icon: 'message-square-quote', color: 'bg-amber-50 text-amber-700', title: 'Testimoni menunggu persetujuan', desc: 'Dari ' + x.name, go: 'testimonials' }));
   const t0 = todayStr(), t7 = new Date(Date.now() + 7 * 864e5).toISOString().slice(0, 10);
   store.projects.filter((p) => p.event_date && p.event_date >= t0 && p.event_date <= t7 && !['selesai', 'batal'].includes(p.status)).forEach((p) => out.push({ icon: 'calendar', color: 'bg-sky-50 text-sky-700', title: 'Liputan ' + fmtDate(p.event_date, { day: 'numeric', month: 'short' }), desc: p.client_name + (p.location ? ' · ' + p.location : ''), go: 'calendar' }));

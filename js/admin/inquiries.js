@@ -1,11 +1,11 @@
-const INQ_STATUS = [['baru', 'Baru', 'bg-pink-50 text-pink-700'], ['dihubungi', 'Dihubungi', 'bg-sky-50 text-sky-700'], ['deal', 'Deal', 'bg-emerald-50 text-emerald-700'], ['batal', 'Batal', 'bg-slate-100 text-slate-600']];
+const INQ_STATUS = [['baru', 'Baru', 'bg-orange-50 text-orange-700'], ['dihubungi', 'Dihubungi', 'bg-sky-50 text-sky-700'], ['deal', 'Deal', 'bg-emerald-50 text-emerald-700'], ['batal', 'Batal', 'bg-slate-100 text-slate-600']];
 let INQ_FILTER = 'semua';
 function waUrl(num, text) { let n = String(num || '').replace(/\D/g, ''); if (n.startsWith('0')) n = '62' + n.slice(1); return `https://wa.me/${n}?text=${encodeURIComponent(text || '')}`; }
 function renderInquiriesView() {
   const list = store.inquiries.filter((x) => INQ_FILTER === 'semua' || x.status === INQ_FILTER);
   const chips = [['semua', 'Semua'], ...INQ_STATUS.map((s) => [s[0], s[1]])].map(([v, l]) => {
     const n = v === 'semua' ? store.inquiries.length : store.inquiries.filter((x) => x.status === v).length;
-    return `<button onclick="INQ_FILTER='${v}';renderApp()" class="shrink-0 px-3.5 py-2 rounded-full text-xs font-semibold border ${INQ_FILTER === v ? 'bg-[#DB2777] text-white border-[#DB2777]' : 'bg-white text-slate-600 border-slate-200'}">${l} (${n})</button>`; }).join('');
+    return `<button onclick="INQ_FILTER='${v}';renderApp()" class="shrink-0 px-3.5 py-2 rounded-full text-xs font-semibold border ${INQ_FILTER === v ? 'bg-[#EA580C] text-white border-[#EA580C]' : 'bg-white text-slate-600 border-slate-200'}">${l} (${n})</button>`; }).join('');
   return `<div class="animate-fade-in">${pageHead('Pertanyaan Masuk', 'Calon klien yang mengisi form di website.')}
     <div class="flex gap-2 overflow-x-auto pb-3">${chips}</div>
     <div class="space-y-3">${list.map((x) => {

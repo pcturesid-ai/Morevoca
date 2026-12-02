@@ -21,7 +21,7 @@ function gateHtml(msg, isSuccess = false, prefillEmail = '') {
       <input name="email" type="email" required autocomplete="email" value="${safeEmail}" placeholder="Email" class="${INPUT}">
       <input name="password" type="password" required minlength="6" autocomplete="${reg ? 'new-password' : 'current-password'}" placeholder="Kata sandi (min. 6 karakter)" class="${INPUT}">
       <button type="submit" class="w-full py-3 rounded-xl ${BTN} text-sm font-bold">${reg ? 'Daftar' : 'Masuk'}</button>
-      ${ALLOW_REGISTER ? `<button type="button" onclick="AUTH_MODE='${reg ? 'login' : 'register'}';showGate()" class="w-full text-xs font-semibold text-[#DB2777]">${reg ? 'Sudah punya akun? Masuk' : 'Belum punya akun? Daftar'}</button>` : ''}
+      ${ALLOW_REGISTER ? `<button type="button" onclick="AUTH_MODE='${reg ? 'login' : 'register'}';showGate()" class="w-full text-xs font-semibold text-[#EA580C]">${reg ? 'Sudah punya akun? Masuk' : 'Belum punya akun? Daftar'}</button>` : ''}
     </form>
   </div>`;
 }
