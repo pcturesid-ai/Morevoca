@@ -67,6 +67,10 @@ function openProjectDetail(id) {
   const p = store.projects.find((x) => x.id === id); if (!p) return;
   const pays = store.payments.filter((x) => x.project_id === id), paid = pays.reduce((s, x) => s + Number(x.amount), 0), st = PROJ_STATUS[p.status];
   const dpMin = Math.round(p.price * p.dp_percent / 100);
+  const invUrl = window.location.origin + '/invoice.html?t=' + p.invoice_token;
+  const _cleanWa = (p.whatsapp || '').replace(/\D/g, '').replace(/^0/, '62');
+  const _invMsg = encodeURIComponent('Halo ' + p.client_name + ' 👋\n\nBerikut link invoice kamu dari Morevoca:\n' + invUrl + '\n\nSilakan cek detail pembayaran di sana ya. Terima kasih! 🧡');
+  const invWaHref = _cleanWa ? 'https://wa.me/' + _cleanWa + '?text=' + _invMsg : '';
   openSheet(p.client_name, `
     <div class="flex items-center gap-2 flex-wrap"><span class="text-[11px] font-bold px-2.5 py-1 rounded-lg ${st[1]}">${st[0]}</span>
       <span class="text-xs text-slate-500">${esc(p.event_type)}${p.event_date ? ' · ' + esc(fmtDate(p.event_date)) : ''}${p.event_time ? ' · ' + esc(p.event_time) : ''}</span></div>
@@ -77,6 +81,14 @@ function openProjectDetail(id) {
       <div class="rounded-xl ${p.price > paid ? 'bg-orange-50' : 'bg-emerald-50'} p-3"><p class="text-[10px] text-slate-500 font-semibold">Sisa</p><p class="text-sm font-extrabold">${formatRupiah(Math.max(0, p.price - paid))}</p></div></div>
     <p class="text-[11px] text-slate-500 mt-2">DP minimal ${p.dp_percent}% = ${formatRupiah(dpMin)} ${paid >= dpMin && dpMin > 0 ? '· <span class="text-emerald-600 font-semibold">DP terpenuhi</span>' : ''}</p>
     ${p.notes ? `<p class="text-sm text-slate-600 mt-3 whitespace-pre-line">${esc(p.notes)}</p>` : ''}
+    <div class="mt-4 rounded-xl p-3 bg-orange-50 border border-orange-100">
+      <p class="text-[10px] font-bold tracking-widest uppercase text-orange-700 mb-1">🔗 Link Invoice Klien</p>
+      <p class="text-[11px] text-slate-500 font-mono break-all leading-relaxed">${esc(invUrl)}</p>
+      <div class="flex gap-2 mt-2 flex-wrap">
+        <button onclick="navigator.clipboard.writeText('${invUrl.replace(/'/g, "\\'")}').then(()=>showToast('Link invoice disalin!','success')).catch(()=>showToast('Gagal salin','warning'))" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-200 bg-white text-slate-700">📋 Salin link</button>
+        ${invWaHref ? `<a href="${invWaHref}" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 text-white">📲 Kirim ke klien</a>` : ''}
+      </div>
+    </div>
     <div class="mt-5"><h4 class="text-sm font-bold">Pembayaran</h4>
       <div class="mt-2 divide-y divide-slate-100">${pays.map((x) => `<div class="py-2 flex items-center justify-between gap-2"><div><p class="text-sm font-semibold">${formatRupiah(x.amount)}</p><p class="text-[11px] text-slate-400">${esc(fmtDate(x.paid_at))}${x.note ? ' · ' + esc(x.note) : ''}</p></div><button onclick="deletePayment('${x.id}','${id}')" class="text-slate-400 hover:text-rose-600 text-lg leading-none" aria-label="Hapus">×</button></div>`).join('') || '<p class="text-xs text-slate-400 py-2">Belum ada pembayaran.</p>'}</div>
       <form onsubmit="addPayment(event,'${id}')" class="mt-3 flex gap-2 items-end"><div class="flex-1 min-w-0"><input name="amount" required inputmode="numeric" oninput="rpInput(this)" placeholder="Nominal (Rp)" class="${INPUT}"></div><div class="w-28 shrink-0"><input name="note" maxlength="40" placeholder="DP / Pelunasan" class="${INPUT}"></div><button class="px-4 py-2.5 rounded-xl ${BTN} text-xs font-bold shrink-0">Catat</button></form></div>
@@ -92,7 +104,7 @@ async function addPayment(e, id) {
   if (!(await q(db.from('payments').insert({ project_id: id, amount, note: f.note.value.trim() || null }).select()))) return;
   const p = store.projects.find((x) => x.id === id);
   if (p.status === 'booking') await q(db.from('projects').update({ status: 'dp' }).eq('id', id).select());
-  await Promise.all([reload('payments'), reload('projects')]); openProjectDetail(id); showToast('Pembayaran dicatat', 'success');
+  await Promise.all([reload('payments'), reload('projects')]); openProjectDetail(id); showToast('Pembayaran dicatat · link invoice tersedia di bawah', 'success');
 }
 function deletePayment(pid, id) { askConfirm('Hapus catatan pembayaran ini?', async () => { await q(db.from('payments').delete().eq('id', pid).select()); await Promise.all([reload('payments'), reload('projects')]); openProjectDetail(id); showToast('Pembayaran dihapus', 'success'); }); }
 async function setProjectStatus(id, status) { if (await q(db.from('projects').update({ status }).eq('id', id).select())) { await reload('projects'); openProjectDetail(id); } }
