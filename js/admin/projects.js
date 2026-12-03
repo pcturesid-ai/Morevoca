@@ -59,8 +59,15 @@ async function saveProject(e, id) {
   if (id) row.status = PF.status; else row.inquiry_id = PF.inquiryId;
   const res = id ? await q(db.from('projects').update(row).eq('id', id).select()) : await q(db.from('projects').insert(row).select());
   if (!res) return;
+  const newId = !id ? res[0]?.id : null;
   if (!id && PF.inquiryId) await q(db.from('inquiries').update({ status: 'deal' }).eq('id', PF.inquiryId).select());
-  closeSheet(); await Promise.all([reload('projects'), reload('inquiries')]); showToast('Proyek disimpan', 'success');
+  await Promise.all([reload('projects'), reload('inquiries')]);
+  if (newId) {
+    showToast('Proyek disimpan · invoice siap dikirim ke klien 🧡', 'success');
+    openProjectDetail(newId);
+  } else {
+    closeSheet(); showToast('Proyek diperbarui', 'success');
+  }
 }
 
 function openProjectDetail(id) {
