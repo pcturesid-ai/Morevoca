@@ -52,7 +52,7 @@ const paidOf = (pid) => store.payments.filter((x) => x.project_id === pid).reduc
 const PROJ_STATUS = {
   booking:  ['Booking',      'bg-amber-50 text-amber-700'],
   dp:       ['DP masuk',     'bg-sky-50 text-sky-700'],
-  foto:     ['Hari H',       'bg-purple-50 text-purple-700'],
+  liput:    ['Liput',        'bg-purple-50 text-purple-700'],
   editing:  ['Editing',      'bg-violet-50 text-violet-700'],
   cetak:    ['Cetak',        'bg-blue-50 text-blue-700'],
   siap:     ['Hasil siap',   'bg-teal-50 text-teal-700'],
