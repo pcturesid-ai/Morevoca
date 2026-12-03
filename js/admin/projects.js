@@ -3,7 +3,7 @@ let PROJ_FILTER = 'aktif';
 function renderProjectsView() {
   const f = PROJ_FILTER;
   const list = store.projects.filter((p) => f === 'semua' ? true : f === 'aktif' ? !['selesai', 'batal'].includes(p.status) : p.status === f);
-  const chips = [['aktif', 'Aktif'], ['booking', 'Booking'], ['dp', 'DP masuk'], ['editing', 'Editing'], ['selesai', 'Selesai'], ['batal', 'Batal'], ['semua', 'Semua']].map(([v, l]) =>
+  const chips = [['aktif','Aktif'],['booking','Booking'],['dp','DP masuk'],['foto','Hari H'],['editing','Editing'],['cetak','Cetak'],['siap','Siap'],['diterima','Diterima'],['selesai','Selesai'],['batal','Batal'],['semua','Semua']].map(([v, l]) =>
     `<button onclick="PROJ_FILTER='${v}';renderApp()" class="shrink-0 px-3.5 py-2 rounded-full text-xs font-semibold border ${f === v ? 'bg-[#EA580C] text-white border-[#EA580C]' : 'bg-white text-slate-600 border-slate-200'}">${l}</button>`).join('');
   return `<div class="animate-fade-in">${pageHead('Proyek & Klien', 'Klien yang sudah booking: jadwal, harga, DP dan pelunasan.', addBtn('Proyek baru', 'openProjectForm()'))}
     <div class="flex gap-2 overflow-x-auto pb-3">${chips}</div>
@@ -102,8 +102,12 @@ function openProjectDetail(id) {
     <div class="mt-5 flex flex-wrap gap-2">
       ${p.whatsapp ? `<a href="${waUrl(p.whatsapp, 'Halo ' + p.client_name)}" target="_blank" rel="noopener" class="px-4 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-semibold">WhatsApp</a>` : ''}
       <button onclick="openProjectForm('${id}')" class="px-4 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold">Ubah</button>
-      ${p.status === 'dp' ? `<button onclick="setProjectStatus('${id}','editing')" class="px-4 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold">Mulai editing</button>` : ''}
-      ${p.status === 'editing' ? `<button onclick="setProjectStatus('${id}','selesai')" class="px-4 py-2.5 rounded-xl ${BTN} text-xs font-semibold">Tandai selesai</button>` : ''}
+      ${p.status === 'dp'       ? `<button onclick="setProjectStatus('${id}','foto')"     class="px-4 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold">📷 Hari H selesai</button>` : ''}
+      ${p.status === 'foto'     ? `<button onclick="setProjectStatus('${id}','editing')"  class="px-4 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold">✂️ Mulai editing</button>` : ''}
+      ${p.status === 'editing'  ? `<button onclick="setProjectStatus('${id}','cetak')"    class="px-4 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold">🖨️ Mulai cetak</button>` : ''}
+      ${p.status === 'cetak'    ? `<button onclick="setProjectStatus('${id}','siap')"     class="px-4 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold">✅ Hasil siap</button>` : ''}
+      ${p.status === 'siap'     ? `<button onclick="setProjectStatus('${id}','diterima')" class="px-4 py-2.5 rounded-xl ${BTN} text-xs font-semibold">📦 Diterima klien</button>` : ''}
+      ${p.status === 'diterima' ? `<button onclick="setProjectStatus('${id}','selesai')"  class="px-4 py-2.5 rounded-xl ${BTN} text-xs font-semibold">🎉 Selesai & lunas</button>` : ''}
       <button onclick="deleteProject('${id}')" class="ml-auto px-3 py-2.5 text-xs font-semibold text-rose-600">Hapus</button></div>`, true);
 }
 async function addPayment(e, id) {

@@ -49,4 +49,14 @@ async function uploadPhoto(file, folder) {
 function pathFromUrl(url) { const m = String(url || '').split('/object/public/portfolio/')[1]; return m ? decodeURIComponent(m) : null; }
 
 const paidOf = (pid) => store.payments.filter((x) => x.project_id === pid).reduce((s, x) => s + Number(x.amount), 0);
-const PROJ_STATUS = { booking: ['Booking', 'bg-amber-50 text-amber-700'], dp: ['DP masuk', 'bg-sky-50 text-sky-700'], editing: ['Editing', 'bg-violet-50 text-violet-700'], selesai: ['Selesai', 'bg-emerald-50 text-emerald-700'], batal: ['Batal', 'bg-slate-100 text-slate-500'] };
+const PROJ_STATUS = {
+  booking:  ['Booking',      'bg-amber-50 text-amber-700'],
+  dp:       ['DP masuk',     'bg-sky-50 text-sky-700'],
+  foto:     ['Hari H',       'bg-purple-50 text-purple-700'],
+  editing:  ['Editing',      'bg-violet-50 text-violet-700'],
+  cetak:    ['Cetak',        'bg-blue-50 text-blue-700'],
+  siap:     ['Hasil siap',   'bg-teal-50 text-teal-700'],
+  diterima: ['Diterima',     'bg-lime-50 text-lime-700'],
+  selesai:  ['Selesai',      'bg-emerald-50 text-emerald-700'],
+  batal:    ['Batal',        'bg-slate-100 text-slate-500'],
+};
